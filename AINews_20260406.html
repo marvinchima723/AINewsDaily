@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI News Daily - April 6, 2026</title>
+    <style>
+        :root {
+            --bg-primary: #000000;
+            --bg-secondary: #1c1c1e;
+            --bg-tertiary: #2c2c2e;
+            --text-primary: #f5f5f7;
+            --text-secondary: #86868b;
+            --text-tertiary: #636366;
+            --accent-red: #ff3b30;
+            --accent-orange: #ff9500;
+            --accent-yellow: #ffcc00;
+            --accent-green: #34c759;
+            --accent-teal: #5ac8fa;
+            --accent-blue: #007aff;
+            --accent-indigo: #5856d6;
+            --accent-purple: #af52de;
+            --accent-pink: #ff2d55;
+            --border-color: #38383a;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'Helvetica Neue', Arial, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .container { max-width: 1000px; margin: 0 auto; padding: 40px 20px; }
+
+        header {
+            text-align: center;
+            margin-bottom: 48px;
+            padding-bottom: 32px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .logo {
+            font-size: 14px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--text-secondary);
+            margin-bottom: 12px;
+        }
+
+        h1 {
+            font-size: 48px;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--accent-blue), var(--accent-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 8px;
+        }
+
+        .date { font-size: 18px; color: var(--text-secondary); font-weight: 400; }
+
+        .news-section { margin-bottom: 48px; }
+
+        .section-title {
+            font-size: 24px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            padding-left: 16px;
+            border-left: 4px solid var(--accent-blue);
+        }
+
+        .section-title.breaking { border-color: var(--accent-red); color: var(--accent-red); }
+        .section-title.bigtech { border-color: var(--accent-blue); color: var(--accent-blue); }
+        .section-title.startups { border-color: var(--accent-green); color: var(--accent-green); }
+        .section-title.research { border-color: var(--accent-purple); color: var(--accent-purple); }
+        .section-title.china { border-color: var(--accent-orange); color: var(--accent-orange); }
+        .section-title.security { border-color: var(--accent-pink); color: var(--accent-pink); }
+        .section-title.data { border-color: var(--accent-teal); color: var(--accent-teal); }
+
+        .news-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .news-card {
+            background: var(--bg-secondary);
+            border-radius: 16px;
+            padding: 24px;
+            border: 1px solid var(--border-color);
+            transition: all 0.3s ease;
+        }
+
+        .news-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--accent-blue);
+            box-shadow: 0 20px 40px rgba(0, 122, 255, 0.1);
+        }
+
+        .news-meta {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 12px;
+            flex-wrap: wrap;
+        }
+
+        .news-tag {
+            font-size: 11px;
+            font-weight: 600;
+            padding: 4px 10px;
+            border-radius: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .tag-breaking { background: rgba(255, 59, 48, 0.2); color: var(--accent-red); }
+        .tag-bigtech { background: rgba(0, 122, 255, 0.2); color: var(--accent-blue); }
+        .tag-startups { background: rgba(52, 199, 89, 0.2); color: var(--accent-green); }
+        .tag-research { background: rgba(175, 82, 222, 0.2); color: var(--accent-purple); }
+        .tag-china { background: rgba(255, 149, 0, 0.2); color: var(--accent-orange); }
+        .tag-security { background: rgba(255, 45, 85, 0.2); color: var(--accent-pink); }
+        .tag-data { background: rgba(90, 200, 250, 0.2); color: var(--accent-teal); }
+
+        .news-title {
+            font-size: 18px;
+            font-weight: 600;
+            line-height: 1.4;
+            margin-bottom: 12px;
+            color: var(--text-primary);
+        }
+
+        .news-desc {
+            font-size: 14px;
+            color: var(--text-secondary);
+            line-height: 1.6;
+            margin-bottom: 16px;
+        }
+
+        .news-source {
+            font-size: 12px;
+            color: var(--text-tertiary);
+        }
+
+        .news-source a {
+            color: var(--text-tertiary);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .news-source a:hover { color: var(--accent-blue); }
+
+        .news-card.featured {
+            grid-column: 1 / -1;
+            background: linear-gradient(135deg, var(--bg-secondary) 0%, var(--bg-tertiary) 100%);
+            border: 1px solid var(--accent-red);
+        }
+
+        .news-card.featured:hover { box-shadow: 0 20px 40px rgba(255, 59, 48, 0.15); }
+
+        footer {
+            text-align: center;
+            padding: 40px 0;
+            border-top: 1px solid var(--border-color);
+            color: var(--text-tertiary);
+            font-size: 13px;
+        }
+
+        .footer-links { margin-top: 16px; }
+
+        .footer-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            margin: 0 12px;
+            transition: color 0.2s;
+        }
+
+        .footer-links a:hover { color: var(--accent-blue); }
+
+        @media (max-width: 768px) {
+            h1 { font-size: 36px; }
+            .news-grid { grid-template-columns: 1fr; }
+            .news-card.featured { grid-column: 1; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">AI News Daily</div>
+            <h1>AI 日报</h1>
+            <p class="date">April 6, 2026 · Monday</p>
+        </header>
+
+        <main>
+            <section class="news-section">
+                <h2 class="section-title breaking">🔥 头条大事</h2>
+                <div class="news-grid">
+                    <article class="news-card featured">
+                        <div class="news-meta">
+                            <span class="news-tag tag-breaking">Breaking</span>
+                            <span class="news-tag tag-bigtech">Google</span>
+                        </div>
+                        <a href="https://ai.google.dev/gemma" target="_blank" style="text-decoration:none;color:inherit;">
+                            <h3 class="news-title">Google Gemma 4 正式开源发布</h3>
+                            <p class="news-desc">小参数模型（31B）在多项基准测试中表现接近或超越参数量大20倍的竞品。支持 256K 超长上下文窗口，算力需求降低约 40%。首次采用 Apache 2.0 开源许可。</p>
+                        </a>
+                        <p class="news-source">
+                            <a href="https://ai.google.dev/gemma" target="_blank">Google AI · April 5, 2026 ↗</a>
+                        </p>
+                    </article>
+
+                    <article class="news-card">
+                        <div class="news-meta">
+                            <span class="news-tag tag-breaking">Breaking</span>
+                            <span class="news-tag tag-bigtech">OpenAI</span>
+                        </div>
+                        <a href="https://www.theneuron.ai/" target="_blank" style="text-decoration:none;color:inherit;">
+                            <h3 class="news-title">OpenAI 高层大地震</h3>
+                            <p class="news-desc">COO Brad Lightcap 等多位核心高管同期离职或休假，AGI 业务负责人 Fidji Simo 因健康原因休假。时间节点敏感：传闻 2026 Q4 IPO 前夕。但财务面硬朗：软银追加 100 亿美元投资，月收入破 20 亿美元。</p>
+                        </a>
+                        <p class="news-source">
+                            <a href="https://www.theneuron.ai/" target="_blank">The Neuron · April 5, 2026 ↗</a>
+                        </p>
+                    </article>
+
+                    <article class="news-card">
+                        <div class="news-meta">
+                            <span class="news-tag tag-breaking">Breaking</span>
+                            <span class="news-tag tag-security">Security</span>
+                        </div>
+                        <a href="https://www.theneuron.ai/" target="_blank" style="text-decoration:none;color:inherit;">
+                            <h3 class="news-title">AI 智能体 4 小时自主攻破 FreeBSD</h3>
+                            <p class="news-desc">基于 Claude 的 AI 智能体在零人工干预情况下，仅用 4 小时独立发现并利用 FreeBSD 内核漏洞 CVE-2026-4747，成功获取 Root 权限。FreeBSD 被 Netflix、PlayStation 等关键基础设施广泛使用。</p>
+                        </a>
+                        <p class="news-source">
+                            <a href="https://www.theneuron.ai/" target="_blank">The Neuron · April 5, 2026 ↗</a>
+                        </p>
+                    </article>
+                </div>
+            </section>
+
+            <section class="news-section">
+                <h2 class="section-title bigtech">🏢 巨头动态</h2>
+                <div class="news-grid">
+                    <article class="news-card">
+                        <div class="news-meta">
+                            <span class="news-tag tag-bigtech">Anthropic</span>
+                            <span class="news-tag tag-startups">M&A</span>
+                        </div>
+                        <a href="https://www.anthropic.com/" target="_blank" style="text-decoration:none;color:inherit;">
+                            <h3 class="news-title">Anthropic 4 亿美元收购 Coefficient Bio</h3>
+                            <p class="news-desc">收购仅成立 8 个月的 AI 生物科技初创公司，团队将加入 Anthropic 医疗保健和生命科学部门。标志着 Claude 模型正寻求向药物发现等物理科学领域扩展。</p>
+                        </a>
+                        <p class="news-source">
+                            <a href="https://www.anthropic.com/" target="_blank">Anthropic · April 5, 2026 ↗</a>
+                        </p>
+                    </article>
+
+                    <article class="news-card">
+                        <div class="news-meta">
+                            <span class="news-tag tag-bigtech">Anthropic</span>
+                            <span class="news-tag tag-breaking">Policy</span>
+                        </div>
+                        <a href="https://www.gyznsw.cn/" target="_blank" style="text-decoration:none;color:inherit;">
+                            <h3 class="news-title">Anthropic 封锁第三方工具访问</h3>
+                            <p class="news-desc">正式阻止 OpenClaw 等第三方智能体平台通过订阅版访问 Claude，强制迁移至按 Token 计费的 API。目的：为自家 Claude Cowork / Claude Code 扫清竞争障碍，实现"生态圈地"。</p>
+                        </a>
+                        <p class="news-source">
+                            <a href="https://www.gyznsw.cn/" target="_blank">工业智能算网 · April 5, 2026 ↗</a>
+                        </p>
+                    </article>
+                </div>
+            </section>
+
+            <section class="news-section">
+                <h2 class="section-title startups">🚀 创业公司</h2>
+                <div class="news-grid">
+                    <article class="news-card">
+                        <div class="news-meta">
+                            <span class="news-tag tag-startups">Cursor</span>
+                            <span class="news-tag tag-research">Agent</span>
+                        </div>
+                        <a href="https://cursor.com/" target="_blank" style="text-decoration:none;color:inherit;">
+                            <h3 class="news-title">Cursor 3 发布：进入"智能体集群"时代</h3>
+                            <p class="news-desc">AI 编程工具重大升级，支持多个 AI 智能体在同一工作区协同处理编码、测试、文档等任务，实现真正的多 Agent 协作编程。</p>
+                        </a>
+                        <p class="news-source">
+                            <a href="https://cursor.com/" target="_blank">Cursor · April 5, 2026 ↗</a>
+                        </p>
+                    </article>
+                </div>
+            </section>
+
+            <section class="news-section">
+                <h2 class="section-title china">🇨🇳 中国动态</h2>
+                <div class="news-grid">
+                    <article class="news-card">
+                        <div class="news-meta">
+                            <span class="news-tag tag-china">DeepSeek</span>
+                            <span class="news-tag tag-research">Chip</span>
+                        </div>
+                        <a href="https://www.theneuron.ai/" target="_blank" style="text-decoration:none;color:inherit;">
+                            <h3 class="news-title">DeepSeek V4 深度适配华为芯片</h3>
+                            <p class="news-desc">下一代旗舰模型 V4 将专门针对华为昇腾等国产 AI 芯片深度优化，被视为中国 AI 芯片生态加速独立、中美技术脱钩的重要标志。</p>
+                        </a>
+                        <p class="news-source">
+                            <a href="https://www.theneuron.ai/" target="_blank">The Neuron · April 5, 2026 ↗</a>
+                        </p>
+                    </article>
+
+                    <article class="news-card">
+                        <div class="news-meta">
+                            <span class="news-tag tag-china">Kuaishou</span>
+                            <span class="news-tag tag-data">Video</span>
+                        </div>
+                        <a href="https://klingai.com/" target="_blank" style="text-decoration:none;color:inherit;">
+                            <h3 class="news-title">快手可灵月活破 780 万，登顶全球</h3>
+                            <p class="news-desc">在 OpenAI Sora 关停后，快手可灵 AI 月活跃用户达 780 万，成为全球移动端 AI 视频生成应用榜首。</p>
+                        </a>
+                        <p class="news-source">
+                            <a href="https://klingai.com/" target="_blank">Kling AI · April 5, 2026 ↗</a>
+                        </p>
+                    </article>
+
+                    <article class="news-card">
+                        <div class="news-meta">
+                            <span class="news-tag tag-china">Alibaba</span>
+                            <span class="news-tag tag-research">Model</span>
+                        </div>
+                        <a href="https://qwenlm.github.io/" target="_blank" style="text-decoration:none;color:inherit;">
+                            <h3 class="news-title">阿里 Qwen3.6-Plus 发布</h3>
+                            <p class="news-desc">为 AI 智能体编程深度优化，支持超长上下文。在 LMArena Code Arena 编程盲测中取得 1452 分，国产大模型持续迭代。</p>
+                        </a>
+                        <p class="news-source">
+                            <a href="https://qwenlm.github.io/" target="_blank">QwenLM · April 5, 2026 ↗</a>
+                        </p>
+                    </article>
+                </div>
+            </section>
+
+            <section class="news-section">
+                <h2 class="section-title data">📊 数据洞察</h2>
+                <div class="news-grid">
+                    <article class="news-card">
+                        <div class="news-meta">
+                            <span class="news-tag tag-data">China AI</span>
+                            <span class="news-tag tag-data">Usage</span>
+                        </div>
+                        <a href="https://duoke360.com/" target="_blank" style="text-decoration:none;color:inherit;">
+                            <h3 class="news-title">中国模型调用量周破 7.359 万亿 Token</h3>
+                            <p class="news-desc">连续三周超越美国，显示中国在 AI 规模化应用上的领先势头。中美 AI 生态竞争进入新阶段。</p>
+                        </a>
+                        <p class="news-source">
+                            <a href="https://duoke360.com/" target="_blank">多课网 · April 5, 2026 ↗</a>
+                        </p>
+                    </article>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>AI News Daily · Curated for AI Native CEOs</p>
+            <div class="footer-links">
+                <a href="https://github.com/marvinchima723/AINewsDaily" target="_blank">GitHub</a>
+                <a href="https://marvinchima723.github.io/AINewsDaily/" target="_blank">Website</a>
+            </div>
+        </footer>
+    </div>
+</body>
+</html>
